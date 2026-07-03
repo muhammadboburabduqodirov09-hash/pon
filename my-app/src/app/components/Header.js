@@ -75,46 +75,12 @@ export default function Header() {
             </div>
           </Link>
 
-          <div className="relative shrink-0">
-            <button
-              onClick={() => setCatalogOpen(o => !o)}
-              className="flex items-center gap-2 bg-[#e4051e] hover:bg-[#c0001a] text-white text-[14px] font-semibold px-5 h-11 rounded-xl transition-colors"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                <path strokeLinecap="round" d="M4 6h16M4 12h16M4 18h16"/>
-              </svg>
-              Каталог
-            </button>
-
-            {catalogOpen && (
-              <div className="absolute top-[calc(100%+8px)] left-0 z-[200] bg-white rounded-2xl shadow-2xl border border-gray-100 w-[240px] py-2 overflow-hidden">
-                {[
-                  { icon: "📱", label: "Смартфоны",           href: "/smartphones" },
-                  { icon: "💻", label: "Ноутбуки",            href: "/laptops" },
-                  { icon: "📺", label: "Телевизоры",          href: "/tvs" },
-                  { icon: "🎧", label: "Аудиотехника",        href: "/audio" },
-                  { icon: "❄️", label: "Холодильники",        href: "/fridges" },
-                  { icon: "🌀", label: "Стиральные машины",   href: "/washers" },
-                  { icon: "🍳", label: "Кухонная техника",    href: "/kitchen" },
-                  { icon: "🏠", label: "Бытовая техника",     href: "/appliances" },
-                  { icon: "🎮", label: "Игры и консоли",      href: "/gaming" },
-                  { icon: "📷", label: "Фото и видео",        href: "/photo" },
-                  { icon: "⌚", label: "Умные часы",          href: "/watches" },
-                  { icon: "🖨️", label: "Оргтехника",         href: "/office" },
-                ].map((cat) => (
-                  <Link
-                    key={cat.label}
-                    href={cat.href}
-                    onClick={() => setCatalogOpen(false)}
-                    className="flex items-center gap-3 px-4 py-2.5 text-[13px] text-gray-700 hover:bg-[#fff0f0] hover:text-[#e4051e] transition-colors"
-                  >
-                    <span className="text-base w-5 text-center">{cat.icon}</span>
-                    {cat.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
+          <button className="shrink-0 flex items-center gap-2 bg-[#e4051e] hover:bg-[#c0001a] text-white text-[14px] font-semibold px-5 h-11 rounded-xl transition-colors">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+              <path strokeLinecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            Каталог
+          </button>
 
           <div className="flex-1 relative">
             <input
@@ -193,7 +159,7 @@ export default function Header() {
       {loginModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center" onClick={() => setLoginModal(false)}>
           <div className="absolute inset-0 bg-black/40 backdrop-blur-sm"/>
-          <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-[420px] mx-4 p-8" onClick={e => e.stopPropagation()}>
+          <div className="relative bg-white rounded-2xl shadow-2xl  max-w-[100px] mx-4 p-8" onClick={e => e.stopPropagation()}>
 
             {/* Close */}
             <button onClick={() => setLoginModal(false)}
